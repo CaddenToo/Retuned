@@ -1,0 +1,6 @@
+name: Retuned
+version: '0.1'
+main: cd.arnett.retuned.Retuned
+api-version: '1.21'
+authors: [ Catten, Cadden, Arnett ]
+description: Enables the easy creation of new worlds and some extra features
