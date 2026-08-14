@@ -19,18 +19,22 @@ repositories {
             username = project.findProperty("github.user") as String ?: System.getenv("github.user")
             password = project.findProperty("github.token") as String ?: System.getenv("github.token")
         }
+    }
+    maven{
         url = uri("https://maven.pkg.github.com/kangawooo-events/customitemsapi")
         credentials {
             username = project.findProperty("github.user") as String ?: System.getenv("github.user")
             password = project.findProperty("github.token") as String ?: System.getenv("github.token")
         }
     }
+    maven { url = 'https://maven.maxhenkel.de/repository/public' }
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("cd.arnett:caddamands:3.A.2")
-    compileOnly("cd.arnett:customitemsapi:2.A.1")
+    compileOnly("cd.arnett:customitemsapi:4.A.0")
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:2.6.20"
 }
 
 tasks {

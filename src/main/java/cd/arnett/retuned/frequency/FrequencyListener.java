@@ -1,8 +1,14 @@
 package cd.arnett.retuned.frequency;
 
 
-public abstract class FrequencyListener {
+import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
+import de.maxhenkel.voicechat.api.packets.MicrophonePacket;
 
-    public abstract void receivePacket();
+public interface FrequencyListener  {
+
+    default void receivePacket(MicrophonePacketEvent e)
+    {
+
+    }
 
 }

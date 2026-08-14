@@ -1,17 +1,14 @@
 package cd.arnett.retuned.items.fieldradio;
 
-import arnett.customItemsAPI.ItemLibraries.CustomBlockTypes.Interactable.InteractorLibrary;
-import arnett.customItemsAPI.ItemLibraries.Directionality;
 import arnett.customItemsAPI.ItemLibraries.ItemLibrary;
 import cd.arnett.retuned.Retuned;
-import cd.arnett.retuned.frequency.FrequencyHelper;
+import cd.arnett.retuned.frequency.FrequencyListener;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.block.PistonMoveReaction;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-public class FieldRadio extends ItemLibrary {
+public class FieldRadioLibrary extends ItemLibrary implements FrequencyListener {
 
     @Override
     public String getName() {
@@ -39,4 +36,13 @@ public class FieldRadio extends ItemLibrary {
         meta.setMaxStackSize(1);
         return meta;
     }
+
+
+    public void receivePacket() {
+
+
+
+    }
+
+
 }
