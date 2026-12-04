@@ -1,48 +1,46 @@
 package cd.arnett.retuned.items.fieldradio;
 
-import arnett.customItemsAPI.ItemLibraries.ItemLibrary;
+import arnett.customItemsAPI.items.ItemLibrary;
 import cd.arnett.retuned.Retuned;
-import cd.arnett.retuned.frequency.FrequencyListener;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-public class FieldRadioLibrary extends ItemLibrary implements FrequencyListener {
+public class FieldRadioLibrary extends ItemLibrary {
 
     @Override
-    public String getName() {
+    public String name() {
+        return "field_radio";
+    }
+
+    @Override
+    public String displayName() {
         return "Field Radio";
     }
 
     @Override
-    public NamespacedKey getIdentifier() {
+    public NamespacedKey identifier() {
         return new NamespacedKey(Retuned.singleton, "field_radio");
     }
 
     @Override
-    public NamespacedKey getItemModelKey() {
+    public NamespacedKey itemModelKey() {
         return new NamespacedKey("radio", "field_radio");
     }
 
     @Override
-    public Material getBaseMaterial() {
+    public Material baseMaterial() {
         return Material.IRON_INGOT;
     }
 
     @Override
-    public ItemMeta getModifiedItemMeta(ItemStack item) {
-        ItemMeta meta = super.getModifiedItemMeta(item);
+    public ItemMeta modifyNewItemMeta(ItemStack item) {
+        ItemMeta meta = super.modifyNewItemMeta(item);
         meta.setMaxStackSize(1);
         return meta;
     }
 
-
-    public void receivePacket() {
-
-
-
-    }
 
 
 }

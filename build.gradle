@@ -13,28 +13,17 @@ repositories {
         name = "papermc-repo"
         url = "https://repo.papermc.io/repository/maven-public/"
     }
-    maven {
-        url = uri("https://maven.pkg.github.com/kangawooo-events/caddamands")
-        credentials {
-            username = project.findProperty("github.user") as String ?: System.getenv("github.user")
-            password = project.findProperty("github.token") as String ?: System.getenv("github.token")
-        }
-    }
-    maven{
-        url = uri("https://maven.pkg.github.com/kangawooo-events/customitemsapi")
-        credentials {
-            username = project.findProperty("github.user") as String ?: System.getenv("github.user")
-            password = project.findProperty("github.token") as String ?: System.getenv("github.token")
-        }
-    }
+    maven { url 'https://jitpack.io' }
     maven { url = 'https://maven.maxhenkel.de/repository/public' }
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-    compileOnly("cd.arnett:caddamands:3.A.2")
-    compileOnly("cd.arnett:customitemsapi:4.A.0")
-    compileOnly "de.maxhenkel.voicechat:voicechat-api:2.6.20"
+    compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
+    implementation("de.maxhenkel.voicechat:voicechat-api:2.6.27")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("com.github.Kangawooo-Events:Caddamands:v3.A.10")
+    compileOnly("cd.arnett:customitemsapi:5.A.3")
+    compileOnly("cd.arnett:nettachment:0.A.1")
 }
 
 tasks {
@@ -42,11 +31,11 @@ tasks {
         // Configure the Minecraft version for our task.
         // This is the only required configuration besides applying the plugin.
         // Your plugin's jar (or shadowJar if present) will be used automatically.
-        minecraftVersion("1.21")
+        minecraftVersion("26.3")
     }
 }
 
-def targetJavaVersion = 21
+def targetJavaVersion = 25
 java {
     def javaVersion = JavaVersion.toVersion(targetJavaVersion)
     sourceCompatibility = javaVersion

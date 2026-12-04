@@ -1,7 +1,13 @@
 package cd.arnett.retuned;
 
-import cd.arnett.retuned.frequency.FrequencyConnector;
-import cd.arnett.retuned.listener.GenericVoiceChatListener;
+import arnett.customItemsAPI.ItemManager;
+import cd.arnett.caddamands.cattamands.cattamand.LiteralCattamand;
+import cd.arnett.retuned.config.RTConfig;
+import cd.arnett.retuned.items.box.FrequencyBoxLibrary;
+import cd.arnett.retuned.items.fieldradio.FieldRadioLibrary;
+import cd.arnett.retuned.items.microphone.MicrophoneLibrary;
+import cd.arnett.retuned.items.speaker.SpeakerLibrary;
+import de.maxhenkel.voicechat.api.BukkitVoicechatService;
 import de.maxhenkel.voicechat.api.VoicechatApi;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.VoicechatServerApi;
@@ -9,6 +15,7 @@ import de.maxhenkel.voicechat.api.events.EventRegistration;
 import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.List;
 import java.util.logging.Logger;
 
 public final class Retuned extends JavaPlugin implements VoicechatPlugin {
@@ -26,12 +33,22 @@ public final class Retuned extends JavaPlugin implements VoicechatPlugin {
         logger = getLogger();
         singleton = this;
 
+        //set up config
+        RTConfig.reload();
+
+        ItemManager.registerItem(this, new FieldRadioLibrary());
+        ItemManager.registerItem(this, new SpeakerLibrary());
+        ItemManager.registerItem(this, new FrequencyBoxLibrary());
+        ItemManager.registerItem(this, new MicrophoneLibrary());
+
+        // check voicechat
+        getServer().getServicesManager().load(BukkitVoicechatService.class).registerPlugin(this);
+
     }
 
     @Override
     public void onDisable() {
         // Plugin shutdown logic
-
 
     }
 
@@ -52,7 +69,8 @@ public final class Retuned extends JavaPlugin implements VoicechatPlugin {
     @Override
     public void registerEvents(EventRegistration registration)
     {
-        registration.registerEvent(MicrophonePacketEvent.class, FrequencyConnector::onMicrophone);
+        System.out.println("Registeringeindjfsdfs");
+        //registration.registerEvent(MicrophonePacketEvent.class, FrequencyListener::onMicrophone);
     }
 
 }
