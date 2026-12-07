@@ -9,6 +9,7 @@ import cd.arnett.caddamands.cattamands.arguments.Cattarameter;
 import cd.arnett.caddamands.cattamands.cattamand.Cattamand;
 import cd.arnett.caddamands.cattamands.cattamand.LiteralCattamand;
 import cd.arnett.nettachment.items.interaction.AttachableInteractionPlacementModule;
+import cd.arnett.nettachment.network.value.NetworkValue;
 import cd.arnett.retuned.Retuned;
 import cd.arnett.retuned.items.FrequencyInteractionModule;
 import cd.arnett.retuned.items.FrequencyStrategy;
@@ -23,7 +24,9 @@ import org.bukkit.block.PistonMoveReaction;
 import org.bukkit.entity.Interaction;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class SpeakerLibrary extends InteractorPlaceableItemLibrary implements AttachmentPlacementModule, FrequencyInteractionModule, AttachableInteractionPlacementModule {
 
@@ -162,5 +165,10 @@ public class SpeakerLibrary extends InteractorPlaceableItemLibrary implements At
                     return Command.SINGLE_SUCCESS;
                 }
         ).setAliases(List.of(identifier().toString()));
+    }
+
+    @Override
+    public HashMap<NamespacedKey, NetworkValue<?>> networkValues() {
+        return new HashMap<>();
     }
 }
