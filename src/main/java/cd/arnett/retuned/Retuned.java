@@ -3,10 +3,19 @@ package cd.arnett.retuned;
 import arnett.customItemsAPI.ItemManager;
 import cd.arnett.caddamands.cattamands.cattamand.LiteralCattamand;
 import cd.arnett.retuned.config.RTConfig;
+import cd.arnett.retuned.frequency.FrequencyDebugCommand;
+import cd.arnett.retuned.items.broadcaster.BroadcasterLibrary;
+import cd.arnett.retuned.items.cassettes.CassetteLibrary;
+import cd.arnett.retuned.items.cassettes.CassettePlayerLibrary;
+import cd.arnett.retuned.items.microphone.MicrophoneLibrary;
+import cd.arnett.retuned.items.microphone.relay.RelayLibrary;
+import cd.arnett.retuned.items.radio.RadioLibrary;
+import cd.arnett.retuned.items.reciever.ReceiverLibrary;
+import cd.arnett.retuned.modules.FrequencySpeakable;
 import cd.arnett.retuned.items.box.FrequencyBoxLibrary;
 import cd.arnett.retuned.items.fieldradio.FieldRadioLibrary;
-import cd.arnett.retuned.items.microphone.MicrophoneLibrary;
-import cd.arnett.retuned.items.speaker.SpeakerLibrary;
+import cd.arnett.retuned.items.radio.speaker.SpeakerLibrary;
+import cd.arnett.retuned.modules.SpeakableModule;
 import de.maxhenkel.voicechat.api.BukkitVoicechatService;
 import de.maxhenkel.voicechat.api.VoicechatApi;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
@@ -37,13 +46,19 @@ public final class Retuned extends JavaPlugin implements VoicechatPlugin {
         RTConfig.reload();
 
         ItemManager.registerItem(this, new FieldRadioLibrary());
-        ItemManager.registerItem(this, new SpeakerLibrary());
         ItemManager.registerItem(this, new FrequencyBoxLibrary());
         ItemManager.registerItem(this, new MicrophoneLibrary());
+        ItemManager.registerItem(this, new RelayLibrary());
+        ItemManager.registerItem(this, new SpeakerLibrary());
+        ItemManager.registerItem(this, new RadioLibrary());
+        ItemManager.registerItem(this, new ReceiverLibrary());
+        ItemManager.registerItem(this, new BroadcasterLibrary());
+        ItemManager.registerItem(this, new CassetteLibrary());
+        ItemManager.registerItem(this, new CassettePlayerLibrary());
 
         // check voicechat
         getServer().getServicesManager().load(BukkitVoicechatService.class).registerPlugin(this);
-
+        new LiteralCattamand("retuneddebug", List.of(new FrequencyDebugCommand())).registerAsRoot(this);
     }
 
     @Override
@@ -69,8 +84,7 @@ public final class Retuned extends JavaPlugin implements VoicechatPlugin {
     @Override
     public void registerEvents(EventRegistration registration)
     {
-        System.out.println("Registeringeindjfsdfs");
-        //registration.registerEvent(MicrophonePacketEvent.class, FrequencyListener::onMicrophone);
+        registration.registerEvent(MicrophonePacketEvent.class, SpeakableModule::onMicrophonePacket);
     }
 
 }

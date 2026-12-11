@@ -2,19 +2,27 @@ package cd.arnett.retuned.items.microphone;
 
 import arnett.customItemsAPI.items.Directionality;
 import arnett.customItemsAPI.items.modules.placeable.attachable.AttachmentPlacementModule;
-import arnett.customItemsAPI.items.modules.placeable.interactor.InteractorPlaceableItemLibrary;
 import cd.arnett.retuned.Retuned;
-import cd.arnett.retuned.items.FrequencyInteractionModule;
 import cd.arnett.retuned.items.FrequencyStrategy;
+import cd.arnett.retuned.items.ListenerInteractorLibrary;
+import cd.arnett.retuned.items.microphone.relay.PlacedListenerData;
+import cd.arnett.retuned.modules.FrequencySpeakable;
+import cd.arnett.retuned.modules.SpeakableCheck;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Interaction;
+import org.bukkit.entity.Player;
+import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.event.world.EntitiesUnloadEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
+import java.util.UUID;
 
-public class MicrophoneLibrary extends InteractorPlaceableItemLibrary implements FrequencyInteractionModule, AttachmentPlacementModule {
+public class MicrophoneLibrary extends ListenerInteractorLibrary implements FrequencySpeakable<UUID>, AttachmentPlacementModule {
+
 
 
     @Override
@@ -72,7 +80,6 @@ public class MicrophoneLibrary extends InteractorPlaceableItemLibrary implements
         return Directionality.WallUD;
     }
 
-
     @Override
     public Sound breakSound() {
         return Sound.BLOCK_AMETHYST_BLOCK_BREAK;
@@ -92,4 +99,35 @@ public class MicrophoneLibrary extends InteractorPlaceableItemLibrary implements
     public FrequencyStrategy frequencyStrategy() {
         return FrequencyStrategy.Released;
     }
+
+    @Override
+    public boolean dropFrequencyTaggedItemInstance() {
+        return true;
+    }
+
+    @Override
+    public String getFrequencyByValue(UUID value) {
+        return ListenerInteractorLibrary.placedListenerInfo.get(value).frequency;
+    }
+
+    @Override
+    public void onInteractionLoad(EntitiesLoadEvent e, Entity entity) {
+        ListenerInteractorLibrary.placedListenerInfo.put(entity.getUniqueId(), new PlacedListenerData(entity.getLocation(), getFrequency((Interaction) entity)));
+    }
+
+    @Override
+    public void onInteractionUnload(EntitiesUnloadEvent e, Entity entity) {
+        ListenerInteractorLibrary.placedListenerInfo.remove(entity.getUniqueId());
+    }
+
+    @Override
+    public void onPlaced(Interaction interaction, ItemStack placed, Player placer) {
+        ListenerInteractorLibrary.placedListenerInfo.put(interaction.getUniqueId(), new PlacedListenerData(interaction.getLocation(), getFrequency(interaction)));
+    }
+
+    @Override
+    public void onBroken(Interaction interaction) {
+        ListenerInteractorLibrary.placedListenerInfo.remove(interaction.getUniqueId());
+    }
+
 }

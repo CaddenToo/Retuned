@@ -6,7 +6,9 @@ import com.google.common.cache.CacheBuilder;
 import de.maxhenkel.voicechat.api.audiochannel.AudioChannel;
 
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.UUID;
+import java.util.concurrent.ExecutionException;
 import java.util.function.Function;
 
 public class FrequencyListenerCache {
@@ -23,6 +25,7 @@ public class FrequencyListenerCache {
      */
     public Cache<UUID, AudioChannel> cache;
     Function<UUID, AudioChannel> channelCreationFunction;
+    public int connections;
 
 
     //endregion
@@ -57,14 +60,45 @@ public class FrequencyListenerCache {
                         -  Methods  -
     =================================================================================================*/
 
-
     /**
      * Makes space in the cache for the speaker's audio channel
      * @param speaker UUID of player speaking
      */
-    void connectChannel(UUID speaker)
+    AudioChannel connectChannel(UUID speaker)
     {
-        cache.put(speaker,  channelCreationFunction.apply(speaker));
+        var channel = createChannelCallable();
+        cache.put(speaker,  channel);
+        return channel;
+    }
+
+    /**
+     * Gets or creates an audio channel for the speaker in the case one isn't present
+     * @param speaker speaker id
+     * @return Audio channel belonging to speaking player
+     */
+    AudioChannel getOrCreateChannel(UUID speaker) {
+        try {
+            return cache.get(speaker, this::createChannelCallable);
+        }
+        catch (Exception e)
+        {
+            var channel = cache.getIfPresent(speaker);
+            if(channel == null)
+            {
+                return connectChannel(speaker);
+            }
+            else
+                return channel;
+        }
+    }
+
+    /**
+     * @return A newly created Unique audio channel<br>
+     * this is separated because it can be called in two places
+     */
+    AudioChannel createChannelCallable()
+    {
+        return channelCreationFunction.apply(UUID.randomUUID());
     }
 
 

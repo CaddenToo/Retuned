@@ -5,7 +5,7 @@ public enum FrequencyStrategy {
     Released,
     Both;
 
-    String getTag()
+    public String getTag()
     {
         return switch (this)
         {
